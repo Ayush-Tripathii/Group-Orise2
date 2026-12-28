@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  GROUPORISE HOME PAGE: The Showroom Walkthrough
+
+  DESIGN TOKENS (all in :root below)
+    Colour  brand #E4282A, brand-deep #BB2122, brand-soft #FCE5E5, brand-mist #FEF4F4, accent #322C2A
+            ink #1A1D21, ink-soft #656B73, ink-faint #9BA1A8 (decoration only), ink-caption #6A7077
+            paper #FFFFFF, paper-air #FBFAF8, panel white at 86%
+    Type    Plus Jakarta Sans, 400 and 500
+    Shape   radius 20 / 24 / 28 / pill; three diffuse shadows
+    Motion  cubic-bezier(.33,1,.68,1); 240 and 320ms interactions, 900ms entrances, 110ms stagger
+
+  TODO
+    [x] Logo hex values: sampled from the live site logo (#E4282A, #322C2A).
+    [ ] Stat numbers: 500+, 100+, 12k and 20+ are the counter targets in the current live site's code. Confirm them.
+        Search "TODO: STATS".
+    [ ] Client logos: names are set as text until licensed files arrive. Search "LOGO:".
+    [ ] Scene photography: five rooms, search "PHOTO NEEDED". Rooms are 3D stand-ins; most products in them are Group Orise's own.
+        Replace assets/img/room-NAME-WIDTH.avif/.webp and room-NAME-soft.webp (480px wide, lightly blurred, for the focus pull).
+        When products are already in the photograph, delete that room's .pc elements.
+    [ ] Company, workshop and closing photographs, value card images: search "PHOTO NEEDED".
+        The company picture does NOT show a Group Orise factory.
+    [ ] Hotspot coordinates: HOTSPOTS, first thing in the script. Re-pin after each photo swap.
+    [ ] Privacy, catalogue and product links point at the current live URLs.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Orise | Hotel, Banquet and OS&amp;E Furniture Manufacturer</title>
+<meta name="description" content="500+ custom hotel, banquet and OS&amp;E products, including live cooking stations. Made in our own factories, with customization, OEM and ODM services for hotels.">
+<link rel="canonical" href="https://grouporise.com/">
+<meta name="theme-color" content="#FBFAF8">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Group Orise"><meta property="og:url" content="https://grouporise.com/">
+<meta property="og:title" content="Furniture for the Art of Hospitality"><meta property="og:description" content="Walk through the hotel spaces Group Orise furnishes, from banquet floor to back of house.">
+<meta property="og:image" content="https://grouporise.com/assets/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Bright banquet hall with a chair, luggage trolley and barbecue station"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans.woff2" crossorigin>
+<link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/room-arrival-640.avif 640w, assets/img/room-arrival-960.avif 960w, assets/img/room-arrival-1440.avif 1440w, assets/img/room-arrival-1920.avif 1920w, assets/img/room-arrival-2400.avif 2400w" imagesizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" fetchpriority="high">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://grouporise.com/#org","name":"Group Orise","alternateName":"Group Orise HORECA Industries","legalName":"Summit HORECA Industries LLP","url":"https://grouporise.com/","logo":"https://grouporise.com/assets/img/logo.svg","email":"info@grouporise.com","telephone":"+8615914404508","sameAs":["https://www.facebook.com/GroupOrise","https://www.instagram.com/group_orise"]},
+{"@type":"LocalBusiness","@id":"https://grouporise.com/#guangzhou","name":"Group Orise","image":"https://grouporise.com/assets/img/og.jpg","url":"https://grouporise.com/","email":"info@grouporise.com","telephone":"+8615914404508","parentOrganization":{"@id":"https://grouporise.com/#org"},"address":{"@type":"PostalAddress","streetAddress":"Room 801-16, Building 30, Tianan Headquarters Center, North Panyu Road, Panyu District","addressLocality":"Guangzhou","addressCountry":"CN"}}]}
+</script>
+<style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(assets/fonts/plus-jakarta-sans.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  /* colour: sampled from the Group Orise logo */
+  --brand:#E4282A;--brand-deep:#BB2122;--brand-soft:#FCE5E5;--brand-mist:#FEF4F4;--accent:#322C2A;
+  --ink:#1A1D21;--ink-soft:#656B73;--ink-faint:#9BA1A8;--ink-caption:#6A7077;
+  --panel:rgba(255,255,255,.86);--paper:#FFF;--paper-air:#FBFAF8;
+  --glass-line:rgba(255,255,255,.6);--scrim-near:rgba(255,255,255,.55);--scrim-far:rgba(255,255,255,.12);--scrim-tint:rgba(228,40,42,.01);
+  --veil:rgba(255,255,255,.25);--backdrop:rgba(251,250,248,.55);--contact:rgba(74,58,40,.34);
+  /* radius */
+  --r-s:20px;--r-m:24px;--r-l:28px;--r-pill:999px;
+  /* shadow */
+  --sh:0 24px 60px -20px rgba(26,29,33,.14);--sh-s:0 12px 32px -12px rgba(26,29,33,.14);--sh-l:0 36px 90px -24px rgba(26,29,33,.2);
+  /* space */
+  --s1:8px;--s2:12px;--s3:16px;--s4:24px;--s5:32px;--s6:48px;--s7:72px;--s8:104px;--air:clamp(96px,13vw,200px);--gut:clamp(20px,4.4vw,72px);--max:1320px;
+  /* time */
+  --ease:cubic-bezier(.33,1,.68,1);--t1:240ms;--t2:320ms;--enter:900ms;--stagger:110ms;--breath:2.4s;--count:1800ms;--drift:12s;--hold:10s;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%;color-scheme:light;scroll-padding-top:110px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;min-width:0;background:var(--paper-air);color:var(--ink-soft);font:400 17px/1.75 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media(min-width:1024px){body{font-size:18px}}
+h1,h2,h3,p,ul,figure{margin:0}ul{padding:0;list-style:none}
+h1,h2,h3{color:var(--ink);font-weight:400;letter-spacing:-.015em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(40px,min(4.4vw,8vh),72px)}h2{font-size:clamp(34px,4.3vw,66px)}h3{font-size:clamp(21px,1.6vw,25px);font-weight:500;line-height:1.25}
+p{max-width:58ch;text-wrap:pretty}img,svg{display:block}img{max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand-deep);outline-offset:3px;border-radius:var(--r-s)}
+.wrap{width:min(100% - 2*var(--gut),var(--max));margin-inline:auto}
+.cap{font-size:13px;letter-spacing:.06em;line-height:1.5;color:var(--ink-caption)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:20px;top:-80px;z-index:99;background:var(--paper);padding:12px 22px;border-radius:var(--r-pill);box-shadow:var(--sh);color:var(--ink)}.skip:focus{top:20px}
+.glass{background:var(--panel);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid var(--glass-line);border-radius:var(--r-l);box-shadow:var(--sh)}
+
+/* buttons */
+.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:var(--r-pill);font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;transition:background-color var(--t2) var(--ease)}
+.btn:focus-visible{border-radius:var(--r-pill)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}
+.btn svg{width:16px;height:16px;transition:transform var(--t2) var(--ease)}
+.btn-1{background:var(--brand);color:#fff}
+.btn-1::before{box-shadow:0 0 0 14px var(--brand-soft);transform:scale(.9)}
+.btn-2{background:var(--paper);color:var(--ink);box-shadow:var(--sh-s)}
+.btn-2::before{box-shadow:var(--sh-l);border-radius:inherit}
+.btn-s{min-height:44px;padding:8px 22px;font-size:14px}
+.link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 18px;margin-left:-18px;border-radius:var(--r-pill);color:var(--brand-deep);font-size:15px;font-weight:500;transition:background-color var(--t1) var(--ease)}
+.link svg{width:15px;height:15px;transition:transform var(--t2) var(--ease)}
+@media(hover:hover){
+  .btn:hover svg,.link:hover svg{transform:translateX(5px)}.btn:hover::before{opacity:1;transform:none}
+  .btn-1:hover::before{animation:once 900ms var(--ease)}.btn-2:hover{background:var(--brand-mist)}.link:hover{background:var(--brand-soft)}
+}
+@keyframes once{0%{transform:scale(.9);opacity:0}45%{transform:scale(1.04,1.1);opacity:1}100%{transform:none;opacity:1}}
+
+/* header */
+.head{position:fixed;inset:20px 0 auto;z-index:60;display:flex;justify-content:center;pointer-events:none}
+.pill{pointer-events:auto;position:relative;display:flex;align-items:center;justify-content:space-between;width:min(100% - 2*var(--gut),1120px);height:72px;padding:0 14px 0 26px;border-radius:var(--r-pill);transition:width 700ms var(--ease)}
+.logo{display:flex;align-items:center;min-height:44px}.logo img{width:73px;height:48px}
+.nav{display:none}.nav-links{display:flex;gap:2px}
+.nl{position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 17px;color:var(--ink);font-size:15px;font-weight:500;white-space:nowrap}
+.nl::before{content:"";position:absolute;inset:3px 2px;z-index:-1;border-radius:var(--r-pill);background:var(--brand-soft);opacity:0;transition:opacity var(--t1) var(--ease)}
+.nl span{transition:transform var(--t1) var(--ease)}.nl svg{width:12px;height:12px;transition:transform var(--t2) var(--ease)}
+.nl[aria-expanded=true]::before,.nl:focus-visible::before{opacity:1}.nl[aria-expanded=true] svg{transform:rotate(180deg)}
+@media(hover:hover){.nl:hover::before{opacity:1}.nl:hover span{transform:translateY(-1px)}}
+.head-r{display:flex;align-items:center;gap:8px}.more{display:none}
+.burger{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-deep)}.burger svg{width:20px}
+.mega{position:absolute;top:calc(100% + 12px);left:50%;width:min(940px,calc(100vw - 48px));padding:30px;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--sh-l);display:none;grid-template-columns:1fr 1fr;gap:28px;visibility:hidden;opacity:0;transform:translateX(-50%) scale(.94);transform-origin:50% 0;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease),visibility 0s var(--t2)}
+.mega.open{visibility:visible;opacity:1;transform:translateX(-50%);transition-delay:0s}
+.mega h3{font-size:16px;margin-bottom:14px;padding-left:10px}.mega-foot{grid-column:1/-1}
+.mchip{display:flex;align-items:center;gap:14px;min-height:56px;padding:5px 16px 5px 6px;border-radius:var(--r-s);color:var(--ink);font-size:15px;transition:background-color var(--t1) var(--ease)}
+.mchip i{display:grid;place-items:center;width:46px;height:46px;border-radius:16px;background:var(--brand-mist)}.mchip img{width:36px;height:36px;object-fit:contain}
+@media(hover:hover){.mchip:hover{background:var(--brand-soft)}}
+@media(min-width:1024px){
+  .nav{display:block;transition:opacity var(--t2) var(--ease)}.mega{display:grid}.burger{display:none}
+  .js .head.compact .pill{width:392px}.js .head.compact .nav{opacity:0;visibility:hidden;position:absolute}.js .head.compact .more{display:inline-flex}
+}
+.sheet{position:fixed;inset:12px;z-index:70;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--sh-l);padding:22px;overflow:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(-12px) scale(.96);transform-origin:50% 0;transition:opacity 420ms var(--ease),transform 420ms var(--ease),visibility 0s 420ms}
+.sheet.open{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sheet li{opacity:0;transform:translateY(20px)}.sheet.open li{opacity:1;transform:none;transition:opacity 600ms var(--ease) calc(120ms + var(--i)*70ms),transform 600ms var(--ease) calc(120ms + var(--i)*70ms)}
+.sheet .big a{display:flex;align-items:center;min-height:56px;font-size:30px;letter-spacing:-.015em;color:var(--ink)}
+.sheet .sm{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}.sheet .sm a{display:flex;align-items:center;min-height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--brand-mist);color:var(--ink);font-size:14px}
+.sheet .cap{margin-top:24px}
+
+/* scene geometry: .fit always has the plate's 16:9 shape, so every % coordinate stays pinned to the picture */
+.view{position:relative;overflow:hidden;container-type:size;background:var(--paper-air)}
+.fit{--w:max(100cqw,177.78cqh);position:absolute;width:var(--w);aspect-ratio:16/9;left:calc((100cqw - var(--w))*var(--ax,.8));top:50%;translate:0 -50%}
+.lay{position:absolute;inset:0}
+.plate{inset:-5%}.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate .soft,.pc .soft{opacity:0;transition:opacity var(--t2) var(--ease)}
+.scrim{position:absolute;inset:0;background:linear-gradient(90deg,var(--scrim-near),var(--scrim-far) 62%),linear-gradient(var(--scrim-tint),var(--scrim-tint))}
+.pc{position:absolute;left:calc(var(--x)*1%);top:calc(var(--b)*1%);width:calc(var(--w-)*1%);translate:-50% -100%;transition:transform var(--t2) var(--ease)}
+.pc::before{content:"";position:absolute;left:-9%;right:-9%;bottom:-4%;height:calc(var(--sd,13)*1%);background:radial-gradient(closest-side,var(--contact),transparent);z-index:-1}
+.pc{z-index:0;isolation:isolate}.pc.top::before{display:none}
+.pc img{width:100%;height:auto;transition:opacity var(--t2) var(--ease)}
+.pc .soft{position:absolute;left:-5.97%;top:0;width:111.94%;max-width:none;height:100%;object-fit:fill}
+.veil{position:absolute;inset:-12%;background:var(--veil);opacity:0;z-index:5;pointer-events:none;transition:opacity var(--t2) var(--ease)}
+.pull .plate .soft,.pull .pc:not(.hot) .soft,.pull .veil{opacity:1}.pull .pc:not(.hot) img:not(.soft){opacity:0}
+.pull .pc.hot{z-index:6;transform:translateY(-2px)}
+
+/* hotspots */
+.spots{z-index:8;pointer-events:none}
+.hs{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:48px;height:48px;margin:-24px 0 0 -24px;pointer-events:auto;display:none;border-radius:50%}
+.hs:focus-visible{border-radius:50%}
+.hs-m{position:absolute;inset:0;transform:translate(var(--mx,0),var(--my,0));transition:transform 400ms var(--ease)}
+.hs-d,.hs-r{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:var(--brand)}
+.hs-d{box-shadow:0 0 0 5px rgba(255,255,255,.85),var(--sh-s);transition:opacity var(--t1) var(--ease)}
+.hs-r{animation:breathe var(--breath) var(--ease) infinite;margin:-13px;width:26px;height:26px}
+@keyframes breathe{from{transform:scale(1);opacity:.5}to{transform:scale(1.8);opacity:0}}
+.hs-c{position:absolute;left:50%;top:50%;translate:calc(-50% + var(--sx,0px)) -50%;transform-origin:calc(50% - var(--sx,0px)) 50%;transform:scale(.08,.2);opacity:0;pointer-events:none;background:var(--brand);color:#fff;border-radius:var(--r-m);padding:11px 22px;text-align:left;white-space:nowrap;box-shadow:var(--sh);transition:transform var(--t2) var(--ease),opacity var(--t1) var(--ease)}
+.hs-c b,.hs-c small{display:block;opacity:0;transition:opacity var(--t1) var(--ease)}.hs-c b{font-size:15px;font-weight:500;line-height:1.35}.hs-c small{font-size:12px;letter-spacing:.03em;line-height:1.4}
+.hs:is(:hover,:focus-visible){z-index:3}.hs:is(:hover,:focus-visible) .hs-c{transform:none;opacity:1}.hs:is(:hover,:focus-visible) :is(b,small){opacity:1;transition-delay:80ms}.hs:is(:hover,:focus-visible) :is(.hs-d,.hs-r){opacity:0;animation:none}
+@media(min-width:1024px){.hs{display:block}}
+
+/* hero */
+.hero{position:relative}
+.hero .view{height:min(50svh,560px);--ax:.72;--scrim-far:rgba(255,255,255,.34)}
+.hero .plate img:not(.soft){animation:settle 1100ms var(--ease) both}
+@keyframes settle{from{transform:scale(1.06)}}
+.hero-panel{position:relative;z-index:2;width:min(100% - 2*var(--gut),620px);margin:-44px auto 0;padding:clamp(26px,3.2vw,46px)}
+.hero-panel p{margin-top:18px}.hero-panel .cap{margin:0 0 16px}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.cue{display:none}
+.drift{animation:drift var(--drift) ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-.75%)}to{transform:translateX(.75%)}}
+@media(min-width:1024px){
+  .hero .view{height:calc(100svh - 72px);min-height:600px}
+  .hero-panel{position:absolute;left:var(--gut);bottom:-40px;margin:0;width:clamp(400px,39vw,620px)}
+  .cue{position:absolute;z-index:2;left:58%;bottom:26px;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 20px;border-radius:var(--r-pill);font-size:14px;color:var(--ink);animation:cue 3.6s ease-in-out infinite}
+  .cue svg{width:14px;height:14px}
+}
+@keyframes cue{50%{transform:translateY(6px);opacity:.72}}
+
+/* airy bands */
+.air{padding-block:var(--air)}
+.say{text-align:center}.say p{margin-inline:auto;max-width:19ch;color:var(--ink);font-size:clamp(34px,5.2vw,82px);line-height:1.1;letter-spacing:-.02em}
+.w{display:inline-block}
+.stats{position:relative;z-index:5;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:-64px}
+.stat{padding:22px 24px}.stat b{display:block;color:var(--ink);font-weight:400;font-size:clamp(34px,3.7vw,56px);line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media(min-width:1024px){.stats{grid-template-columns:repeat(4,1fr);gap:22px;margin-bottom:-88px}.stat{padding:30px 34px}.stat:nth-child(2){margin-top:26px;margin-bottom:-26px}.stat:nth-child(4){margin-top:16px;margin-bottom:-16px}}
+
+/* floating cards: cursor-side wash */
+.fl{position:relative;transition:transform var(--t2) var(--ease),box-shadow var(--t2) var(--ease)}
+.fl::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--cx,50%) var(--cy,50%),var(--brand-soft),transparent 62%);mix-blend-mode:multiply;transition:opacity var(--t2) var(--ease)}
+.fl>.in{transition:transform var(--t2) var(--ease)}
+@media(hover:hover){.fl:hover{transform:scale(1.02);box-shadow:var(--sh-l)}.fl:hover::after{opacity:.75}.fl:hover>.in{transform:translate(var(--px,0),var(--py,0))}}
+
+/* walkthrough scenes: default = stacked blocks; html.walk = sticky stage */
+.stage{display:flex;flex-direction:column}
+.rooms{display:grid;gap:18px}
+.room .view{aspect-ratio:4/3;--ax:.86}
+.room figcaption{padding:12px var(--gut) 0}
+.panel{position:relative;z-index:9;order:2;width:min(100% - 2*var(--gut),640px);margin:28px auto 0;padding:clamp(26px,2.8vw,40px)}
+.panel h2{font-size:clamp(28px,2.7vw,42px);line-height:1.14}.panel p:not(.cap){margin-top:16px;font-size:16px;line-height:1.7}
+.labels{display:none}
+@media(min-width:768px){.room .view{aspect-ratio:16/9}}
+@media(min-width:1024px){.panel{width:min(100% - 2*var(--gut),860px);margin-top:-70px}}
+.walk .tour{height:290svh}
+.walk .stage{position:sticky;top:0;height:100svh;overflow:hidden;display:block}
+.walk .rooms{display:block;height:100%}.walk .room{position:absolute;inset:0;will-change:transform,opacity}.walk .room .view{height:100%;aspect-ratio:auto;--ax:.8}
+.walk .room figcaption{display:none}.walk .room.off,.walk .room.off *{pointer-events:none}
+.walk .panel{position:absolute;left:var(--gut);top:50%;width:clamp(340px,29vw,460px);margin:0;translate:0 -50%}
+.walk .labels{display:grid;margin-bottom:16px}.walk .labels span{grid-area:1/1;transition:opacity var(--t2) var(--ease)}.walk .labels span:not(.on){opacity:0}.panel .solo{margin-bottom:14px}.walk .panel .solo{display:none}
+.walk .js-lay{will-change:transform}
+
+/* chip row */
+.chips{padding-block:clamp(56px,6vw,96px) 0}
+.chips ul{display:grid;gap:14px}
+.chip{display:grid;grid-template-columns:84px 1fr;gap:4px 16px;align-items:center;height:100%;padding:14px 22px 14px 14px;background:var(--paper);border-radius:var(--r-m);box-shadow:var(--sh-s);color:var(--ink)}
+.chip i{grid-row:1/3;display:grid;place-items:center;height:84px;border-radius:var(--r-s);background:var(--brand-mist)}.chip img{width:64px;height:64px;object-fit:contain}
+.chip b{align-self:end;font-size:16px;font-weight:500;line-height:1.3}.chip small{align-self:start;font-size:14px;line-height:1.5;color:var(--ink-soft)}
+.chips-foot{margin-top:28px;display:flex;justify-content:center}
+@media(min-width:640px){.chips ul{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.chips ul{grid-template-columns:repeat(5,1fr)}.chip{grid-template-columns:1fr;align-content:start;padding:14px 14px 24px;gap:6px}.chip i{grid-row:auto;height:132px;margin-bottom:10px}.chip img{width:104px;height:104px}.chip b,.chip small{padding-inline:10px}}
+
+/* company */
+.co-fig{position:relative;width:min(100%,1080px);margin-inline:auto}.co-fig .im{border-radius:var(--r-l);overflow:hidden;aspect-ratio:16/9;box-shadow:var(--sh)}.co-fig img{width:100%;height:100%;object-fit:cover}
+.co-head{max-width:900px;margin:clamp(40px,5vw,72px) auto 0;text-align:center}.co-head .cap{margin:0 auto 14px}
+.cols{display:grid;gap:24px clamp(32px,6vw,96px);max-width:1080px;margin:clamp(28px,3.4vw,52px) auto 0}
+@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}.cols>:last-child{margin-top:48px}}
+.soft-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:44px}.soft-chips li{padding:10px 24px;border-radius:var(--r-pill);background:var(--brand-soft);color:var(--ink);font-size:15px}
+.mission{margin:44px auto 32px;max-width:32ch;text-align:center;color:var(--ink);font-size:clamp(21px,2vw,30px);line-height:1.4;letter-spacing:-.01em}.mid{display:flex;justify-content:center}
+
+/* values */
+.vals{padding-bottom:var(--air);overflow-x:clip}.vals h2,.arr h2{text-align:center;margin-bottom:clamp(36px,4.5vw,72px)}
+.arc{display:flex;gap:16px;overflow-x:auto;padding:10px var(--gut) 50px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.arc::-webkit-scrollbar{display:none}
+.val{flex:0 0 min(74vw,290px)}.val .fl{height:100%;padding:12px 12px 30px;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--sh)}
+.val img{width:100%;aspect-ratio:7/8;object-fit:cover;border-radius:var(--r-s)}.val h3{padding:22px 12px 6px}.val p{padding-inline:12px;font-size:16px;line-height:1.55}
+@media(min-width:1024px){.arc{overflow:visible;width:min(100% - 2*var(--gut),1440px);margin-inline:auto;padding:0 0 70px;gap:clamp(14px,1.5vw,24px)}.val{flex:1 1 0;transform:translateY(var(--dy))}
+  .js.motion .val{opacity:0;transform:translateY(calc(var(--dy) + 90px)) rotate(var(--rot));transition:transform 1100ms var(--ease) calc(var(--i)*var(--stagger)),opacity 900ms var(--ease) calc(var(--i)*var(--stagger))}.js.motion .val.in{opacity:1;transform:translateY(var(--dy))}}
+
+/* clients */
+.cli{text-align:center;padding-bottom:var(--air)}.cli h2{max-width:17ch;margin-inline:auto}
+.cloud{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(20px,3.4vw,52px) clamp(32px,6vw,96px);max-width:1120px;margin:clamp(44px,5.5vw,84px) auto 0}
+.cl{position:relative;isolation:isolate;display:block;color:var(--ink);letter-spacing:-.01em;line-height:1.2;font-size:calc(var(--z)*clamp(20px,2vw,30px));translate:0 var(--o,0)}
+.cl span,.cl img{display:block;opacity:.64;transition:opacity var(--t2) var(--ease)}
+.cl::before{content:"";position:absolute;inset:-34px -44px;z-index:-1;background:radial-gradient(closest-side,var(--brand-soft),transparent);opacity:0;transition:opacity var(--t2) var(--ease)}
+@media(hover:hover){.cl:hover::before,.cl:hover span,.cl:hover img{opacity:1}}
+
+/* arrivals */
+.arr{padding-bottom:var(--air)}.arr h2{margin-bottom:20px}
+.rail{display:flex;overflow-x:auto;scrollbar-width:none;padding:34px calc(50vw - var(--cw)/2) 60px;--cw:min(70vw,330px);touch-action:pan-x pan-y;outline-offset:-6px}.rail::-webkit-scrollbar{display:none}
+.rail.drag{user-select:none}.rail.drag *{pointer-events:none}
+.ac{flex:0 0 var(--cw);padding-inline:9px}.ac-in{will-change:transform}
+.ac .fl{background:var(--paper);border-radius:var(--r-l);box-shadow:var(--sh);padding:12px 12px 22px}
+.ac .shot{position:relative;display:grid;grid-template:100%/100%;place-items:center;aspect-ratio:1/1.02;border-radius:var(--r-s);background:var(--brand-mist);isolation:isolate;overflow:hidden}
+.ac .shot::before{content:"";position:absolute;left:22%;right:22%;bottom:9%;height:8%;background:radial-gradient(closest-side,var(--contact),transparent)}
+.ac .shot img{grid-area:1/1;position:relative;width:74%;height:76%;object-fit:contain;object-position:50% 100%;-webkit-user-drag:none}.ac .shot .soft{opacity:0;width:82%;height:82%}
+.ac h3{padding:8px 10px 0;font-size:19px}.ac h3 a{display:flex;align-items:center;min-height:54px}.ac .cap{padding:0 10px;margin-top:-8px}
+.ac .enq{margin:16px 10px 0;min-height:54px}
+@media(hover:hover) and (min-width:1024px){.js .ac .enq{opacity:0;transform:translateY(8px);transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease)}.js .ac:is(:hover,:focus-within) .enq{opacity:1;transform:none}}
+.arr-foot{display:flex;justify-content:center;align-items:center;gap:14px}.rb{display:none;width:52px;height:52px;border-radius:50%;place-items:center;background:var(--paper);box-shadow:var(--sh-s);color:var(--ink);transition:background-color var(--t1) var(--ease)}.rb svg{width:18px}.js .rb{display:grid}
+@media(hover:hover){.rb:hover{background:var(--brand-soft)}}
+
+/* quality */
+.qual{position:relative;overflow:hidden;padding-block:clamp(88px,10vw,168px)}
+.qual>.bg{position:absolute;inset:-8% 0;}.qual>.bg img{width:100%;height:100%;object-fit:cover;object-position:100% 80%}.qual>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--paper-air),transparent 22%,transparent 78%,var(--paper-air)),linear-gradient(90deg,var(--scrim-near),var(--scrim-far))}
+.qual .wrap{position:relative}.qual h2{width:fit-content;margin-inline:auto;text-align:center;padding:18px 36px;margin-bottom:clamp(28px,3vw,44px)}
+.q4{display:grid;gap:18px;max-width:1080px;margin-inline:auto}.q{padding:clamp(26px,3vw,42px);height:100%}.q .ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--brand-soft);color:var(--brand-deep);margin-bottom:22px}.ic svg{width:26px;height:26px}.q p{margin-top:10px;font-size:16px}
+@media(min-width:1024px){.qual h2,.q4{margin-left:0}.q4{max-width:min(860px,64vw)}}
+@media(min-width:768px){.q4{grid-template-columns:1fr 1fr;gap:24px}.q4>:nth-child(even){translate:0 32px}}
+
+/* closing */
+.end{position:relative;margin-top:var(--air);display:grid;place-items:center;min-height:max(100svh,620px);overflow:hidden}
+.end .bg{position:absolute;inset:0}.end .bg img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}.end .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--scrim-near),var(--scrim-far)),linear-gradient(var(--scrim-tint),var(--scrim-tint))}
+.end.in .bg picture{display:block;height:100%;animation:hold var(--hold) ease-out both}@keyframes hold{to{transform:scale(1.04)}}
+.end .glass{position:relative;width:min(100% - 2*var(--gut),760px);padding:clamp(34px,5vw,72px) clamp(24px,5vw,72px);text-align:center}.end .row{justify-content:center}.end .cap{margin:26px auto 0}
+
+/* footer */
+.foot{background:var(--paper);padding-block:clamp(72px,8vw,128px) 40px;font-size:15px;line-height:1.7}
+.foot-g{display:grid;gap:44px}.foot h3{font-size:15px;margin-bottom:10px}.foot p{max-width:30ch}.foot .logo img{width:110px;height:72px}.foot .logo{margin-bottom:18px}
+.foot li a,.foot address a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;margin-left:-14px;border-radius:var(--r-pill);transition:background-color var(--t1) var(--ease)}.foot address{font-style:normal}.foot address p{margin-bottom:8px}
+@media(hover:hover){.foot li a:hover,.foot address a:hover{background:var(--brand-soft)}}
+.foot .soc{display:flex;gap:10px;margin-top:14px}.foot .soc a{display:inline-flex;align-items:center;margin:0;padding:0;justify-content:center;width:48px;height:48px;border-radius:50%;background:var(--paper-air);color:var(--brand-deep)}.soc svg{width:20px;height:20px}
+.foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-top:64px;padding-right:76px;font-size:14px}.foot-b a{min-height:44px;display:inline-flex;align-items:center}
+@media(min-width:640px){.foot-g{grid-template-columns:1fr 1fr}}@media(min-width:1024px){.foot-g{grid-template-columns:1.25fr .7fr 1.1fr 1.25fr;gap:56px}}
+
+/* floating controls */
+.talk{position:fixed;right:20px;bottom:20px;z-index:45;display:grid;justify-items:end;gap:10px}
+.tk{position:relative;isolation:isolate;display:flex;align-items:center;height:56px;min-width:56px;border-radius:var(--r-pill);background:var(--brand);color:#fff;box-shadow:var(--sh);font-size:15px;font-weight:500}
+.tk.b{background:var(--paper);color:var(--ink)}.tk:focus-visible{border-radius:var(--r-pill)}.tk svg{width:56px;height:24px;flex:none}
+.tk span{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width var(--t2) var(--ease),opacity var(--t2) var(--ease)}.tk:is(:hover,:focus-visible) span{max-width:160px;opacity:1}.tk span::after{content:"";padding-right:24px}
+.tk.a::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;box-shadow:0 0 0 10px var(--brand-soft);animation:halo 3.2s ease-in-out infinite}@keyframes halo{0%,100%{opacity:0;transform:scale(.92)}50%{opacity:.9;transform:none}}
+@media(max-width:767px){.tk.b{display:none}}
+.floor{position:fixed;left:50%;bottom:20px;z-index:44;translate:-50% 0;display:none}
+.js .floor{opacity:0;visibility:hidden;transition:opacity 500ms var(--ease),visibility 0s 500ms}.js .floor.on{opacity:1;visibility:visible;transition-delay:0s}
+@media(min-width:1024px){.js .floor{display:block}}
+.floor>button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 24px 0 12px;border-radius:var(--r-pill);font-size:14px;color:var(--ink);white-space:nowrap}.floor>button:focus-visible{border-radius:var(--r-pill)}
+.floor circle{fill:none;stroke:var(--brand-soft);stroke-width:2.5}.floor .arcp{stroke:var(--brand);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.floor ul{position:absolute;left:50%;bottom:calc(100% + 12px);width:250px;padding:12px;background:var(--paper);border-radius:var(--r-m);box-shadow:var(--sh-l);visibility:hidden;opacity:0;transform:translateX(-50%) scale(.94);transform-origin:50% 100%;transition:opacity var(--t2) var(--ease),transform var(--t2) var(--ease),visibility 0s var(--t2)}
+.floor.open ul{visibility:visible;opacity:1;transform:translateX(-50%);transition-delay:0s}
+.floor li a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-s);font-size:15px;color:var(--ink)}.floor li a small{color:var(--ink-caption)}.floor li a:hover,.floor li a[aria-current]{background:var(--brand-soft)}
+
+/* drawer */
+.scr{position:fixed;inset:0;z-index:79;background:var(--backdrop);opacity:0;visibility:hidden;transition:opacity 420ms var(--ease),visibility 0s 420ms}
+.drawer{position:fixed;z-index:80;top:16px;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));padding:28px;background:var(--paper);border-radius:var(--r-l);box-shadow:var(--sh-l);display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;visibility:hidden;transform:translateX(calc(100% + 40px));transition:transform 520ms var(--ease),visibility 0s 520ms}
+.scr.open{opacity:1;visibility:visible;transition-delay:0s}.drawer.open{visibility:visible;transform:none;transition-delay:0s}
+.drawer .x{align-self:flex-end;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;background:var(--brand-mist)}.x svg{width:18px}
+.drawer .shot{position:relative;display:grid;place-items:center;height:300px;flex:none;margin:18px 0 28px;border-radius:var(--r-m);background:var(--brand-mist)}.drawer .shot::before{content:"";position:absolute;left:20%;right:20%;bottom:22px;height:26px;background:radial-gradient(closest-side,var(--contact),transparent)}.drawer .shot img{position:relative;width:auto;height:236px;max-width:82%;object-fit:contain;object-position:50% 100%}
+.drawer h2{font-size:34px}.drawer p{margin:12px 0 20px}.drawer .link{align-self:flex-start}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none}.cursor .cur{display:block}
+.cur i{position:absolute;border-radius:50%;transition:scale var(--t1) var(--ease),opacity var(--t1) var(--ease)}
+.cur .d{width:10px;height:10px;margin:-5px;background:var(--brand)}.cur .r{width:64px;height:64px;margin:-32px;background:rgba(228,40,42,.14);scale:.5625;display:grid;place-items:center;color:var(--brand-deep);font:400 24px/1 "Plus Jakarta Sans",sans-serif}
+.cur .r::after{content:"+";opacity:0;transition:opacity var(--t1) var(--ease)}.cur.hot .r{scale:1}.cur.hot .r::after{opacity:1}.cur:is(.hot,.act) .d{opacity:0}.cur.txt i,.cur.out i{scale:0}
+.cursor,.cursor :is(a,button,.rail){cursor:none}.cursor :is(p,h1,h2,h3,li,address,.panel,.glass){cursor:auto}.cursor :is(a,button,a *,button *,.rail,.rail *){cursor:none}
+
+/* entrances */
+.js.motion [data-r]{opacity:0;transform:translateY(40px) scale(.985);transition:opacity var(--enter) var(--ease),transform var(--enter) var(--ease);transition-delay:calc(var(--i,0)*var(--stagger))}
+.js.motion [data-r].in{opacity:1;transform:none}
+.js.motion [data-z] img{transform:scale(1.06);transition:transform 1100ms var(--ease)}.js.motion [data-z].in img{transform:none}
+.js:not(.motion) [data-r]{opacity:0;transition:opacity 600ms linear}.js:not(.motion) [data-r].in{opacity:1}
+@media(prefers-reduced-motion:reduce){
+  .drift,.hs-r,.cue,.tk.a::before,.hero .plate img:not(.soft),.end.in .bg picture,.btn-1:hover::before{animation:none!important}
+  .hs-r{opacity:.3;transform:scale(1.3)}.plate .soft,.pc .soft,.veil{display:none}.pull .pc:not(.hot) img:not(.soft){opacity:1!important}
+  .fl,.fl>.in,.pc,.hs-m,.btn svg,.nl span,.pill,.mega,.sheet,.sheet li,.drawer{transition-property:opacity,visibility!important}.fl:hover,.fl:hover>.in,.btn:hover svg,.pull .pc.hot{transform:none!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="pill glass">
+    <a class="logo" href="#top" aria-label="Group Orise, home"><img src="assets/img/logo.svg" width="73" height="48" alt=""></a>
+    <nav class="nav" aria-label="Main">
+      <div class="nav-links">
+        <a class="nl" href="#top" aria-current="page"><span>Home</span></a>
+        <a class="nl mega-t" href="https://grouporise.com/catalog/"><span>Our Products</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+        <a class="nl" href="https://grouporise.com/company/"><span>Company</span></a>
+        <a class="nl" href="https://grouporise.com/blog/"><span>Blog</span></a>
+        <a class="nl" href="https://grouporise.com/contact/"><span>Contact</span></a>
+      </div>
+    </nav>
+    <div class="head-r">
+      <button class="nl more" type="button" aria-expanded="false"><span>Menu</span></button>
+      <a class="btn btn-1 btn-s" href="https://grouporise.com/contact/">Talk to Us</a>
+      <a class="burger" href="#links" role="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h14M3 13h14"/></svg></a>
+    </div>
+    <div class="mega" id="mega">
+      <div><h3>Banquet &amp; Buffet Furniture and Cooking Station</h3><ul><li><a class="mchip" href="https://grouporise.com/catalog/banquet-buffet-furniture/chairs/"><i><img src="assets/img/p-chair-s.webp" width="320" height="494" alt="" loading="lazy" decoding="async"></i>Chairs</a></li><li><a class="mchip" href="https://grouporise.com/catalog/banquet-buffet-furniture/tables-and-trolleys/"><i><img src="assets/img/p-wine-s.webp" width="320" height="301" alt="" loading="lazy" decoding="async"></i>Tables &amp; Trolleys</a></li><li><a class="mchip" href="https://grouporise.com/catalog/banquet-buffet-furniture/live-cooking-stations/"><i><img src="assets/img/p-beverage-s.webp" width="320" height="317" alt="" loading="lazy" decoding="async"></i>Live Cooking Stations</a></li><li><a class="mchip" href="https://grouporise.com/catalog/banquet-buffet-furniture/stage-and-dance-floor/"><i><img src="assets/img/p-stairs-s.webp" width="320" height="403" alt="" loading="lazy" decoding="async"></i>Stage and Dance Floor</a></li><li><a class="mchip" href="https://grouporise.com/catalog/banquet-buffet-furniture/cabinet-and-counters/"><i><img src="assets/img/p-bar-s.webp" width="320" height="373" alt="" loading="lazy" decoding="async"></i>Cabinet and Counters</a></li></ul></div>
+      <div><h3>HKP &amp; OS&amp;E Products</h3><ul><li><a class="mchip" href="https://grouporise.com/catalog/hkp-ose-products/carts-and-trolleys/"><i><img src="assets/img/p-luggage-s.webp" width="320" height="525" alt="" loading="lazy" decoding="async"></i>Carts &amp; Trolleys</a></li><li><a class="mchip" href="https://grouporise.com/catalog/hkp-ose-products/waste-management-dustbin/"><i><img src="assets/img/p-roundbin-s.webp" width="320" height="554" alt="" loading="lazy" decoding="async"></i>Waste Management Bins</a></li><li><a class="mchip" href="https://grouporise.com/catalog/hkp-ose-products/common-area-items/"><i><img src="assets/img/p-sign-s.webp" width="267" height="754" alt="" loading="lazy" decoding="async"></i>Common Area Items</a></li><li><a class="mchip" href="https://grouporise.com/catalog/hkp-ose-products/inroom-products/"><i><img src="assets/img/p-rack-s.webp" width="320" height="323" alt="" loading="lazy" decoding="async"></i>In-Room Products</a></li><li><a class="mchip" href="https://grouporise.com/catalog/hkp-ose-products/other-products/"><i><img src="assets/img/p-carrier-s.webp" width="320" height="350" alt="" loading="lazy" decoding="async"></i>Others</a></li></ul></div>
+      <div class="mega-foot"><a class="link" style="margin-left:0" href="https://grouporise.com/catalog/">View full catalogue <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div>
+    </div>
+  </div>
+</header>
+
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="sheet-top"><img src="assets/img/logo.svg" width="73" height="48" alt="Group Orise"><button class="burger x" type="button" aria-label="Close menu"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <ul class="big">
+    <li style="--i:0"><a href="#top">Home</a></li><li style="--i:1"><a href="https://grouporise.com/catalog/">Our Products</a></li><li style="--i:2"><a href="https://grouporise.com/company/">Company</a></li><li style="--i:3"><a href="https://grouporise.com/blog/">Blog</a></li><li style="--i:4"><a href="https://grouporise.com/contact/">Contact</a></li>
+  </ul>
+  <p class="cap">Browse by category</p>
+  <ul class="sm"><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/chairs/">Chairs</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/tables-and-trolleys/">Tables &amp; Trolleys</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/live-cooking-stations/">Live Cooking Stations</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/stage-and-dance-floor/">Stage and Dance Floor</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/cabinet-and-counters/">Cabinet and Counters</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/carts-and-trolleys/">Carts &amp; Trolleys</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/waste-management-dustbin/">Waste Management Bins</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/common-area-items/">Common Area Items</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/inroom-products/">In-Room Products</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/other-products/">Others</a></li></ul>
+</div>
+
+<main id="main">
+
+<!-- SCENE 00: ARRIVAL -->
+<section class="hero" id="arrival" data-space="Arrival" aria-labelledby="h1">
+      <div class="view" data-view="arrival">
+        <!-- PHOTO NEEDED (room-arrival): bright banquet hall or lobby, daylight, 2400 x 1350, left 40% quiet for the copy panel -->
+        <div class="fit">
+          <div class="lay plate js-lay" data-layer="back"><picture><source type="image/avif" srcset="assets/img/room-arrival-640.avif 640w, assets/img/room-arrival-960.avif 960w, assets/img/room-arrival-1440.avif 1440w, assets/img/room-arrival-1920.avif 1920w, assets/img/room-arrival-2400.avif 2400w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw"><img src="assets/img/room-arrival-1440.webp" srcset="assets/img/room-arrival-640.webp 640w, assets/img/room-arrival-960.webp 960w, assets/img/room-arrival-1440.webp 1440w, assets/img/room-arrival-1920.webp 1920w, assets/img/room-arrival-2400.webp 2400w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" width="2400" height="1350" alt="Bright banquet hall dressed for dinner, with round tables, oval-backed chairs and tall windows" fetchpriority="high" decoding="sync"></picture><img class="soft" src="assets/img/room-arrival-soft.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="lay js-lay" data-layer="mid"><div class="lay drift">
+            <div class="lay" aria-hidden="true">
+              <div class="pc" data-piece="chair" style="--x:57;--b:90;--w-:9.5"><img src="assets/img/p-chair.webp" srcset="assets/img/p-chair-s.webp 320w, assets/img/p-chair.webp 466w" sizes="10vw" width="466" height="720" alt="" decoding="async"><img class="soft" src="assets/img/p-chair-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="luggage" style="--x:69.5;--b:87;--w-:11.5"><img src="assets/img/p-luggage.webp" srcset="assets/img/p-luggage-s.webp 320w, assets/img/p-luggage.webp 463w" sizes="12vw" width="463" height="760" alt="" decoding="async"><img class="soft" src="assets/img/p-luggage-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="bbq" style="--x:85;--b:89;--w-:16.5"><img src="assets/img/p-bbq.webp" srcset="assets/img/p-bbq-s.webp 320w, assets/img/p-bbq.webp 606w" sizes="17vw" width="606" height="612" alt="" decoding="async"><img class="soft" src="assets/img/p-bbq-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="veil"></div>
+            </div>
+            <div class="lay spots" data-room="arrival"></div>
+          </div></div>
+        </div>
+      </div>
+  <div class="hero-panel glass">
+    <p class="cap">Hospitality spaces, furnished end to end</p>
+    <h1 id="h1">Furniture for the Art of Hospitality.</h1>
+    <p>500+ custom hotel, banquet and OS&amp;E products — including live cooking stations — manufactured in China.</p>
+    <div class="row"><a class="btn btn-1" href="#company">READ MORE <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a class="btn btn-2" href="https://grouporise.com/contact/">TALK TO US</a></div>
+  </div>
+  <a class="cue glass" href="#banquet">Begin the walkthrough <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg></a>
+</section>
+
+<section class="air say wrap" aria-label="Brand statement">
+  <p>Where hospitality meets functionality — every piece, purpose-built.</p>
+</section>
+
+<!-- TODO: STATS. Values are the counter targets found in the current live site's markup. Confirm before launch. -->
+<ul class="stats wrap" aria-label="Group Orise in numbers">
+  <li class="stat glass" data-r style="--i:0"><b><span data-n="500">500</span>+</b><span class="cap">Products</span></li>
+  <li class="stat glass" data-r style="--i:2"><b><span data-n="100">100</span>+</b><span class="cap">Employees</span></li>
+  <li class="stat glass" data-r style="--i:1"><b><span data-n="12">12</span>k</b><span class="cap">Orders</span></li>
+  <li class="stat glass" data-r style="--i:3"><b><span data-n="20">20</span>+</b><span class="cap">Countries</span></li>
+</ul>
+
+<!-- SCENE 01: BANQUET FLOOR, THEN BUFFET LINE -->
+<section aria-labelledby="h-a">
+  <div class="tour">
+    <div class="stage">
+      <div class="panel glass">
+        <p class="labels cap" aria-hidden="true"><span class="on">Banquet floor</span><span>Buffet line</span></p>
+        <p class="solo cap">Banquet floor and buffet line</p>
+        <h2 id="h-a">Banquet &amp; Buffet Furniture and Cooking Station</h2>
+        <p>The room before the guests arrive: seating, a stage, and a buffet line where the cooking is part of the evening.</p>
+      </div>
+      <div class="rooms">
+      <figure class="room" id="banquet" data-space="Banquet floor"><div class="view" data-view="banquet">
+        <!-- PHOTO NEEDED (room-banquet): ballroom with stage and drape, daylight, 2400 x 1350, products in the right 55% -->
+        <div class="fit">
+          <div class="lay plate js-lay" data-layer="back"><picture><source type="image/avif" srcset="assets/img/room-banquet-640.avif 640w, assets/img/room-banquet-960.avif 960w, assets/img/room-banquet-1440.avif 1440w, assets/img/room-banquet-1920.avif 1920w, assets/img/room-banquet-2000.avif 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw"><img src="assets/img/room-banquet-1440.webp" srcset="assets/img/room-banquet-640.webp 640w, assets/img/room-banquet-960.webp 960w, assets/img/room-banquet-1440.webp 1440w, assets/img/room-banquet-1920.webp 1920w, assets/img/room-banquet-2000.webp 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" width="2000" height="1125" alt="Pale ballroom with a full-height ivory drape across the back wall and a herringbone floor" loading="lazy" decoding="async"></picture><img class="soft" src="assets/img/room-banquet-soft.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="lay js-lay" data-layer="mid"><div class="lay">
+            <div class="lay" aria-hidden="true">
+              <div class="pc" data-piece="stage" style="--x:74;--b:74.5;--w-:32"><img src="assets/img/p-stage.webp" srcset="assets/img/p-stage-s.webp 320w, assets/img/p-stage.webp 720w" sizes="32vw" width="720" height="240" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-stage-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="stairs" style="--x:53.5;--b:77;--w-:9.5"><img src="assets/img/p-stairs.webp" srcset="assets/img/p-stairs-s.webp 320w, assets/img/p-stairs.webp 470w" sizes="10vw" width="470" height="592" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-stairs-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="wine" style="--x:57;--b:93;--w-:12.5"><img src="assets/img/p-wine.webp" srcset="assets/img/p-wine-s.webp 320w, assets/img/p-wine.webp 598w" sizes="13vw" width="598" height="563" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-wine-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="chiavari" style="--x:70.5;--b:92;--w-:7"><img src="assets/img/p-chiavari.webp" srcset="assets/img/p-chiavari-s.webp 320w, assets/img/p-chiavari.webp 406w" sizes="7vw" width="406" height="760" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-chiavari-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="linen" style="--x:85;--b:94;--w-:20"><img src="assets/img/p-linen.webp" srcset="assets/img/p-linen-s.webp 320w, assets/img/p-linen.webp 340w" sizes="20vw" width="340" height="157" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-linen-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc top" data-piece="linen" style="--x:85;--b:81.5;--w-:16"><img src="assets/img/p-setting.webp" srcset="assets/img/p-setting-s.webp 273w, assets/img/p-setting.webp 273w" sizes="16vw" width="273" height="83" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-setting-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="veil"></div>
+            </div>
+            <div class="lay spots" data-room="banquet"></div>
+          </div></div>
+        </div>
+      </div><figcaption class="cap">Banquet floor</figcaption></figure>
+      <figure class="room" id="buffet" data-space="Buffet line"><div class="view" data-view="buffet">
+        <!-- PHOTO NEEDED (room-buffet): buffet line in service, bright, 2400 x 1350, station centre right -->
+        <div class="fit">
+          <div class="lay plate js-lay" data-layer="back"><picture><source type="image/avif" srcset="assets/img/room-buffet-640.avif 640w, assets/img/room-buffet-960.avif 960w, assets/img/room-buffet-1440.avif 1440w, assets/img/room-buffet-1920.avif 1920w, assets/img/room-buffet-2000.avif 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw"><img src="assets/img/room-buffet-1440.webp" srcset="assets/img/room-buffet-640.webp 640w, assets/img/room-buffet-960.webp 960w, assets/img/room-buffet-1440.webp 1440w, assets/img/room-buffet-1920.webp 1920w, assets/img/room-buffet-2000.webp 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" width="2000" height="1125" alt="Panelled dining room with pale walls, brass wall lights and a herringbone floor" loading="lazy" decoding="async"></picture><img class="soft" src="assets/img/room-buffet-soft.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="lay js-lay" data-layer="mid"><div class="lay">
+            <div class="lay" aria-hidden="true">
+              <div class="pc" data-piece="ice" style="--x:47;--b:80;--w-:11"><img src="assets/img/p-ice.webp" srcset="assets/img/p-ice-s.webp 320w, assets/img/p-ice.webp 487w" sizes="11vw" width="487" height="603" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-ice-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="bar" style="--x:86;--b:84;--w-:17.5"><img src="assets/img/p-bar.webp" srcset="assets/img/p-bar-s.webp 320w, assets/img/p-bar.webp 609w" sizes="18vw" width="609" height="709" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-bar-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="beverage" style="--x:66;--b:89;--w-:20"><img src="assets/img/p-beverage.webp" srcset="assets/img/p-beverage-s.webp 320w, assets/img/p-beverage.webp 720w" sizes="20vw" width="720" height="713" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-beverage-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="veil"></div>
+            </div>
+            <div class="lay spots" data-room="buffet"></div>
+          </div></div>
+        </div>
+      </div><figcaption class="cap">Buffet line</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="chips wrap">
+    <h3 class="sr">Banquet and buffet categories</h3>
+    <ul>
+        <li data-r style="--i:0"><a class="chip fl" href="https://grouporise.com/catalog/banquet-buffet-furniture/chairs/" data-cat="chairs" data-group="Banquet &amp; Buffet" data-img="assets/img/p-chair.webp" data-alt="Cream upholstered banqueting chair with dark legs"><i><img src="assets/img/p-chair-s.webp" width="320" height="494" alt="" loading="lazy" decoding="async"></i><b>Chairs</b><small>Wedding banquet chairs and wood-grain chairs, finished to suit the room.</small></a></li>
+        <li data-r style="--i:1"><a class="chip fl" href="https://grouporise.com/catalog/banquet-buffet-furniture/tables-and-trolleys/" data-cat="tables" data-group="Banquet &amp; Buffet" data-img="assets/img/p-wine.webp" data-alt="Wine trolley with six bottles above a timber cabinet"><i><img src="assets/img/p-wine-s.webp" width="320" height="301" alt="" loading="lazy" decoding="async"></i><b>Tables &amp; Trolleys</b><small>Folding banquet tables, nesting buffet tables, and wine and chair trolleys.</small></a></li>
+        <li data-r style="--i:2"><a class="chip fl" href="https://grouporise.com/catalog/banquet-buffet-furniture/live-cooking-stations/" data-cat="cooking" data-group="Banquet &amp; Buffet" data-img="assets/img/p-beverage.webp" data-alt="Marble-pattern station with urns and glass racks"><i><img src="assets/img/p-beverage-s.webp" width="320" height="317" alt="" loading="lazy" decoding="async"></i><b>Live Cooking Stations</b><small>Stone-pattern, wood-grain and folding stations that bring the chef out to the guests.</small></a></li>
+        <li data-r style="--i:3"><a class="chip fl" href="https://grouporise.com/catalog/banquet-buffet-furniture/stage-and-dance-floor/" data-cat="stage" data-group="Banquet &amp; Buffet" data-img="assets/img/p-stairs.webp" data-alt="Four-step stage stairs with red treads and handrails"><i><img src="assets/img/p-stairs-s.webp" width="320" height="403" alt="" loading="lazy" decoding="async"></i><b>Stage and Dance Floor</b><small>Portable stages with steps to match, and dance floors with aluminium trim.</small></a></li>
+        <li data-r style="--i:4"><a class="chip fl" href="https://grouporise.com/catalog/banquet-buffet-furniture/cabinet-and-counters/" data-cat="cabinets" data-group="Banquet &amp; Buffet" data-img="assets/img/p-bar.webp" data-alt="Dark bar counter with a lit back shelf of bottles"><i><img src="assets/img/p-bar-s.webp" width="320" height="373" alt="" loading="lazy" decoding="async"></i><b>Cabinet and Counters</b><small>Bar counters, coffee cabinets and food display shelves.</small></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="air say wrap" style="padding-block:calc(var(--air)*.62)" aria-hidden="true"></section>
+
+<!-- SCENE 02: GUEST FLOOR, THEN BACK OF HOUSE -->
+<section aria-labelledby="h-b">
+  <div class="tour">
+    <div class="stage">
+      <div class="panel glass">
+        <p class="labels cap" aria-hidden="true"><span class="on">Guest floor</span><span>Back of house</span></p>
+        <p class="solo cap">Guest floor and back of house</p>
+        <h2 id="h-b">HKP &amp; OS&amp;E Products</h2>
+        <p>What guests notice, and what they never should: the trolley at the door, the rack by the bed, the quiet work behind the wall.</p>
+      </div>
+      <div class="rooms">
+      <figure class="room" id="guest" data-space="Guest floor"><div class="view" data-view="guest">
+        <!-- PHOTO NEEDED (room-guest): guest floor lobby or landing, tall window light, 2400 x 1350 -->
+        <div class="fit">
+          <div class="lay plate js-lay" data-layer="back"><picture><source type="image/avif" srcset="assets/img/room-guest-640.avif 640w, assets/img/room-guest-960.avif 960w, assets/img/room-guest-1440.avif 1440w, assets/img/room-guest-1920.avif 1920w, assets/img/room-guest-2000.avif 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw"><img src="assets/img/room-guest-1440.webp" srcset="assets/img/room-guest-640.webp 640w, assets/img/room-guest-960.webp 960w, assets/img/room-guest-1440.webp 1440w, assets/img/room-guest-1920.webp 1920w, assets/img/room-guest-2000.webp 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" width="2000" height="1125" alt="Guest floor landing with a tall curtained window and light falling on a herringbone floor" loading="lazy" decoding="async"></picture><img class="soft" src="assets/img/room-guest-soft.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="lay js-lay" data-layer="mid"><div class="lay">
+            <div class="lay" aria-hidden="true">
+              <div class="pc" data-piece="lamp" style="--x:93;--b:79;--w-:5.5"><img src="assets/img/p-lamp.webp" srcset="assets/img/p-lamp-s.webp 127w, assets/img/p-lamp.webp 127w" sizes="6vw" width="127" height="464" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-lamp-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="sofa" style="--x:80;--b:79.5;--w-:25"><img src="assets/img/p-sofa.webp" srcset="assets/img/p-sofa-s.webp 320w, assets/img/p-sofa.webp 710w" sizes="25vw" width="710" height="278" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-sofa-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="luggage" style="--x:55;--b:88;--w-:13.5"><img src="assets/img/p-luggage.webp" srcset="assets/img/p-luggage-s.webp 320w, assets/img/p-luggage.webp 463w" sizes="14vw" width="463" height="760" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-luggage-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="rack" style="--x:70;--b:92;--w-:11.5"><img src="assets/img/p-rack.webp" srcset="assets/img/p-rack-s.webp 320w, assets/img/p-rack.webp 605w" sizes="12vw" width="605" height="611" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-rack-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="sign" style="--x:87;--b:92;--w-:6.5"><img src="assets/img/p-sign.webp" srcset="assets/img/p-sign-s.webp 267w, assets/img/p-sign.webp 267w" sizes="7vw" width="267" height="754" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-sign-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="veil"></div>
+            </div>
+            <div class="lay spots" data-room="guest"></div>
+          </div></div>
+        </div>
+      </div><figcaption class="cap">Guest floor</figcaption></figure>
+      <figure class="room" id="boh" data-space="Back of house"><div class="view" data-view="boh">
+        <!-- PHOTO NEEDED (room-boh): service corridor, clean and bright, 2400 x 1350 -->
+        <div class="fit">
+          <div class="lay plate js-lay" data-layer="back"><picture><source type="image/avif" srcset="assets/img/room-boh-640.avif 640w, assets/img/room-boh-960.avif 960w, assets/img/room-boh-1440.avif 1440w, assets/img/room-boh-1920.avif 1920w, assets/img/room-boh-2000.avif 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw"><img src="assets/img/room-boh-1440.webp" srcset="assets/img/room-boh-640.webp 640w, assets/img/room-boh-960.webp 960w, assets/img/room-boh-1440.webp 1440w, assets/img/room-boh-1920.webp 1920w, assets/img/room-boh-2000.webp 2000w" sizes="(min-width:1024px) max(100vw, 178vh), (min-width:768px) 100vw, 134vw" width="2000" height="1125" alt="Bright service corridor with white panelling and daylight from the far doorway" loading="lazy" decoding="async"></picture><img class="soft" src="assets/img/room-boh-soft.webp" width="480" height="270" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
+          <div class="scrim" aria-hidden="true"></div>
+          <div class="lay js-lay" data-layer="mid"><div class="lay">
+            <div class="lay" aria-hidden="true">
+              <div class="pc" data-piece="hkcart" style="--x:49;--b:78;--w-:11.5"><img src="assets/img/p-hkcart.webp" srcset="assets/img/p-hkcart-s.webp 320w, assets/img/p-hkcart.webp 720w" sizes="12vw" width="720" height="724" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-hkcart-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="bin" style="--x:73.5;--b:83;--w-:7.5"><img src="assets/img/p-bin.webp" srcset="assets/img/p-bin-s.webp 320w, assets/img/p-bin.webp 339w" sizes="8vw" width="339" height="602" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-bin-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="roundbin" style="--x:62;--b:90;--w-:10"><img src="assets/img/p-roundbin.webp" srcset="assets/img/p-roundbin-s.webp 320w, assets/img/p-roundbin.webp 571w" sizes="10vw" width="571" height="988" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-roundbin-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="urn" style="--x:90;--b:84;--w-:9"><img src="assets/img/p-urn.webp" srcset="assets/img/p-urn-s.webp 320w, assets/img/p-urn.webp 377w" sizes="9vw" width="377" height="534" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-urn-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="pc" data-piece="carrier" style="--x:83;--b:92;--w-:13"><img src="assets/img/p-carrier.webp" srcset="assets/img/p-carrier-s.webp 320w, assets/img/p-carrier.webp 495w" sizes="13vw" width="495" height="542" alt="" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-carrier-soft.webp" width="150" height="150" alt="" loading="lazy" decoding="async"></div>
+              <div class="veil"></div>
+            </div>
+            <div class="lay spots" data-room="boh"></div>
+          </div></div>
+        </div>
+      </div><figcaption class="cap">Back of house</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="chips wrap">
+    <h3 class="sr">Housekeeping and operating supplies categories</h3>
+    <ul>
+        <li data-r style="--i:0"><a class="chip fl" href="https://grouporise.com/catalog/hkp-ose-products/carts-and-trolleys/" data-cat="carts" data-group="HKP &amp; OS&amp;E" data-img="assets/img/p-luggage.webp" data-alt="Brass luggage trolley with a red deck"><i><img src="assets/img/p-luggage-s.webp" width="320" height="525" alt="" loading="lazy" decoding="async"></i><b>Carts &amp; Trolleys</b><small>Luggage carts, housekeeping trolleys, laundry carts and room service trolleys.</small></a></li>
+        <li data-r style="--i:1"><a class="chip fl" href="https://grouporise.com/catalog/hkp-ose-products/waste-management-dustbin/" data-cat="bins" data-group="HKP &amp; OS&amp;E" data-img="assets/img/p-roundbin.webp" data-alt="Round slatted timber bin with a steel rim"><i><img src="assets/img/p-roundbin-s.webp" width="320" height="554" alt="" loading="lazy" decoding="async"></i><b>Waste Management Bins</b><small>Indoor waste bins, outdoor recycling bins and public area equipment.</small></a></li>
+        <li data-r style="--i:2"><a class="chip fl" href="https://grouporise.com/catalog/hkp-ose-products/common-area-items/" data-cat="common" data-group="HKP &amp; OS&amp;E" data-img="assets/img/p-sign.webp" data-alt="Brass sign stand on a round base"><i><img src="assets/img/p-sign-s.webp" width="267" height="754" alt="" loading="lazy" decoding="async"></i><b>Common Area Items</b><small>Sign stands, rostrums, queue managers and shoe polish machines.</small></a></li>
+        <li data-r style="--i:3"><a class="chip fl" href="https://grouporise.com/catalog/hkp-ose-products/inroom-products/" data-cat="inroom" data-group="HKP &amp; OS&amp;E" data-img="assets/img/p-rack.webp" data-alt="Folding luggage rack in dark timber with black straps"><i><img src="assets/img/p-rack-s.webp" width="320" height="323" alt="" loading="lazy" decoding="async"></i><b>In-Room Products</b><small>Luggage racks, folding beds, mirrors, hangers and ironing boards.</small></a></li>
+        <li data-r style="--i:4"><a class="chip fl" href="https://grouporise.com/catalog/hkp-ose-products/other-products/" data-cat="others" data-group="HKP &amp; OS&amp;E" data-img="assets/img/p-carrier.webp" data-alt="Grey insulated pan carrier"><i><img src="assets/img/p-carrier-s.webp" width="320" height="350" alt="" loading="lazy" decoding="async"></i><b>Others</b><small>Insulated drink servers and pan carriers that keep service moving.</small></a></li>
+    </ul>
+    <div class="chips-foot"><a class="link" href="https://grouporise.com/catalog/">View full catalogue <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div>
+  </div>
+</section>
+
+<!-- OUR COMPANY -->
+<section class="air" id="company" data-label="Our company" aria-labelledby="h-co">
+  <div class="wrap">
+    <!-- PHOTO NEEDED (company): your own factory floor, 16:9, 2160 x 1215, daylight. The current stand-in does not show Group Orise premises. -->
+    <div class="co-fig" data-r><div class="im" data-z><picture><source type="image/avif" srcset="assets/img/company-480.avif 480w, assets/img/company-860.avif 860w" sizes="(min-width:1140px) 1080px, 92vw"><img src="assets/img/company-860.webp" srcset="assets/img/company-480.webp 480w, assets/img/company-860.webp 860w" sizes="(min-width:1140px) 1080px, 92vw" width="860" height="484" alt="Two people in work clothes checking a metal chair frame at a workshop bench under strip lighting" loading="lazy" decoding="async"></picture></div></div>
+    <div class="co-head" data-r><p class="cap">Our company</p><h2 id="h-co">Your Trusted Partner in Hotel Operations Supply</h2></div>
+    <div class="cols">
+      <p data-r>Group Orise is the customer-facing brand of Summit HORECA Industries LLP. We manufacture hospitality equipment, adapt it to the property it is going to, and deliver it on time.</p>
+      <p data-r style="--i:1">Two independent divisions, manufacturing and sourcing, work across two factories in China and one in India. Bring us your drawings for OEM, or start from ours with ODM.</p>
+    </div>
+    <ul class="soft-chips"><li data-r>2 divisions</li><li data-r style="--i:1">3 factories</li><li data-r style="--i:2">OEM + ODM</li></ul>
+    <p class="mission" data-r>To provide the best products and solutions through experience, knowledge and innovation.</p>
+    <div class="mid" data-r><a class="btn btn-1" href="https://grouporise.com/company/">MORE ABOUT US <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a></div>
+  </div>
+</section>
+
+<!-- OUR VALUES. PHOTO NEEDED (v-quality, v-reliability, v-innovation, v-customization, v-integrity): product or workshop details, 560 x 640 -->
+<section class="vals" data-label="Our values" aria-labelledby="h-v">
+  <h2 id="h-v" class="wrap" data-r>Our Values</h2>
+  <ul class="arc" aria-label="Our values">
+      <li class="val" style="--i:0;--dy:64px;--rot:-4deg"><article class="fl"><img src="assets/img/v-quality.webp" width="560" height="640" alt="Close view of a clean weld where three steel tubes meet" loading="lazy" decoding="async"><h3>Quality</h3><p>Built to last, designed to impress.</p></article></li>
+      <li class="val" style="--i:1;--dy:20px;--rot:-2deg"><article class="fl"><img src="assets/img/v-reliability.webp" width="560" height="640" alt="Brushed steel kitchen counter with pans stacked below" loading="lazy" decoding="async"><h3>Reliability</h3><p>On time. Every time.</p></article></li>
+      <li class="val" style="--i:2;--dy:0px;--rot:2deg"><article class="fl"><img src="assets/img/v-innovation.webp" width="560" height="640" alt="Buffet station with brass heat lamps in a sunlit dining room" loading="lazy" decoding="async"><h3>Innovation</h3><p>Shaping the future of hotel operations.</p></article></li>
+      <li class="val" style="--i:3;--dy:20px;--rot:2deg"><article class="fl"><img src="assets/img/v-customization.webp" width="560" height="640" alt="Woven clay-coloured upholstery on an armchair" loading="lazy" decoding="async"><h3>Customization</h3><p>Your visions, our craftsmanship.</p></article></li>
+      <li class="val" style="--i:4;--dy:64px;--rot:4deg"><article class="fl"><img src="assets/img/v-integrity.webp" width="560" height="640" alt="Curved oak chair back with a flowing grain" loading="lazy" decoding="async"><h3>Integrity</h3><p>Doing the right thing, even when no one is watching.</p></article></li>
+  </ul>
+</section>
+
+<!-- OUR CLIENTS: text placeholders until licensed logo files are supplied -->
+<section class="cli wrap" data-label="Our clients" aria-labelledby="h-cl">
+  <h2 id="h-cl" data-r>Trusted by the world's leading hospitality brands</h2>
+  <ul class="cloud">
+      <li data-r style="--i:0"><span class="cl" style="--z:1.15;--o:0px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Conrad" width height> --><span>Conrad</span></span></li>
+      <li data-r style="--i:1"><span class="cl" style="--z:1;--o:10px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Le Méridien" width height> --><span>Le Méridien</span></span></li>
+      <li data-r style="--i:2"><span class="cl" style="--z:1.4;--o:-6px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="ITC" width height> --><span>ITC</span></span></li>
+      <li data-r style="--i:3"><span class="cl" style="--z:0.95;--o:8px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Lemon Tree" width height> --><span>Lemon Tree</span></span></li>
+      <li data-r style="--i:4"><span class="cl" style="--z:1.2;--o:-4px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Radisson" width height> --><span>Radisson</span></span></li>
+      <li data-r style="--i:0"><span class="cl" style="--z:1;--o:6px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Holiday Inn" width height> --><span>Holiday Inn</span></span></li>
+      <li data-r style="--i:1"><span class="cl" style="--z:1.3;--o:-8px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Raffles" width height> --><span>Raffles</span></span></li>
+      <li data-r style="--i:2"><span class="cl" style="--z:1.1;--o:8px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Shangri-La" width height> --><span>Shangri-La</span></span></li>
+      <li data-r style="--i:3"><span class="cl" style="--z:1.25;--o:-2px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Fairmont" width height> --><span>Fairmont</span></span></li>
+      <li data-r style="--i:4"><span class="cl" style="--z:1.1;--o:6px"><!-- LOGO: swap this span for <img src="assets/img/clients/…svg" alt="Marriott" width height> --><span>Marriott</span></span></li>
+  </ul>
+</section>
+
+<!-- NEW ARRIVALS -->
+<section class="arr" data-label="New arrivals" aria-labelledby="h-ar">
+  <h2 id="h-ar" class="wrap" data-r>New Arrivals</h2>
+  <ul class="rail" tabindex="0" aria-label="New arrivals, scrolls sideways">
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-bbq.webp" width="606" height="612" alt="Barbecue station with skewers and copper heat lamps" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-bbq-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/barbecue-station/">Barbecue Station</a></h3><p class="cap">Live Cooking Stations</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Barbecue%20Station." aria-label="Enquire about Barbecue Station">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-bar.webp" width="609" height="709" alt="Dark bar counter with a lit back shelf" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-bar-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/bar-counter-11/">Bar Counter</a></h3><p class="cap">Cabinet and Counters</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Bar%20Counter." aria-label="Enquire about Bar Counter">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-chair.webp" width="466" height="720" alt="Cream upholstered banqueting chair" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-chair-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/banqueting-chair-141/">Banqueting Chair</a></h3><p class="cap">Chairs</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Banqueting%20Chair." aria-label="Enquire about Banqueting Chair">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-chiavari.webp" width="406" height="760" alt="Gold spindle-back banqueting chair" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-chiavari-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/banqueting-chair-68/">Banqueting Chair</a></h3><p class="cap">Chairs</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Banqueting%20Chair." aria-label="Enquire about Banqueting Chair, second variant">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-stairs.webp" width="470" height="592" alt="Four-step stage stairs with red treads" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-stairs-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/stage-stairsfour-steps-ledder/">Stage Stairs</a></h3><p class="cap">Stage and Dance Floor</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Stage%20Stairs." aria-label="Enquire about Stage Stairs">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-sign.webp" width="267" height="754" alt="Brass sign stand on a round base" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-sign-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/sign-stand/">Sign Stand</a></h3><p class="cap">Common Area Items</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Sign%20Stand." aria-label="Enquire about Sign Stand">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-bin.webp" width="339" height="602" alt="Outdoor bin with timber-tone slats" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-bin-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/outdoor-wpc-bin-2/">Outdoor WPC Bin</a></h3><p class="cap">Waste Management Bins</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Outdoor%20WPC%20Bin." aria-label="Enquire about Outdoor WPC Bin">Enquire</a></article></div></li>
+      <li class="ac"><div class="ac-in"><article class="fl"><div class="shot"><img src="assets/img/p-luggage.webp" width="463" height="760" alt="Brass luggage trolley with a red deck" loading="lazy" decoding="async"><img class="soft" src="assets/img/p-luggage-soft.webp" width="150" height="150" alt="" aria-hidden="true" loading="lazy" decoding="async"></div><h3><a href="https://grouporise.com/product/luggage-trolley-3/">Luggage Trolley</a></h3><p class="cap">Carts &amp; Trolleys</p><a class="btn btn-1 btn-s enq" href="https://wa.me/8615914404508?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20the%20Luggage%20Trolley." aria-label="Enquire about Luggage Trolley">Enquire</a></article></div></li>
+  </ul>
+  <div class="arr-foot"><button class="rb" type="button" data-d="-1" aria-label="Previous product"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><a class="btn btn-2" href="https://grouporise.com/catalog/">VIEW CATALOG <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><button class="rb" type="button" data-d="1" aria-label="Next product"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div>
+</section>
+
+<!-- COMMITTED TO QUALITY. PHOTO NEEDED (workshop): bright workshop, 2400 x 1350, low contrast, nothing important behind the panels -->
+<section class="qual" data-label="Committed to quality" aria-labelledby="h-q">
+  <div class="bg"><picture><source type="image/avif" srcset="assets/img/workshop-640.avif 640w, assets/img/workshop-960.avif 960w, assets/img/workshop-1440.avif 1440w, assets/img/workshop-1920.avif 1920w, assets/img/workshop-2000.avif 2000w" sizes="max(100vw, 178vh)"><img src="assets/img/workshop-1440.webp" srcset="assets/img/workshop-640.webp 640w, assets/img/workshop-960.webp 960w, assets/img/workshop-1440.webp 1440w, assets/img/workshop-1920.webp 1920w, assets/img/workshop-2000.webp 2000w" sizes="max(100vw, 178vh)" width="2000" height="1125" alt="Pale workshop with an oak bench, fabric rolls and a small chair sample" loading="lazy" decoding="async"></picture></div>
+  <div class="wrap">
+    <h2 id="h-q" class="glass" data-r>Committed to Quality</h2>
+    <ul class="q4">
+      <li><div data-r><div class="q glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 3v5.500c0 4.500-3 8-7.500 9.500-4.500-1.500-7.500-5-7.500-9.500V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><h3>Built for Performance</h3><p>Engineered to handle the demands of high-traffic hospitality environments.</p></div></div></li>
+      <li><div data-r style="--i:1"><div class="q glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6.500L20.500 12 14 14.500 12 21l-2-6.500L3.500 12 10 9.500z"/></svg></span><h3>Designed to impress</h3><p>A perfect blend of aesthetics and function to elevate any space.</p></div></div></li>
+      <li><div data-r style="--i:1"><div class="q glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></span><h3>Custom-Crafted Solutions</h3><p>Tailored to fit your brand, layout, and operational flow.</p></div></div></li>
+      <li><div data-r style="--i:2"><div class="q glass"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg></span><h3>Reliable. Durable. Dependable.</h3><p>Products you can count on — day after day, guest after guest.</p></div></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- SCENE 03: CLOSING. PHOTO NEEDED (closing): a finished Group Orise room, daylight, 2400 x 1350, quiet centre -->
+<section class="end" data-label="Talk to us" aria-labelledby="h-e">
+  <div class="bg"><picture><source type="image/avif" srcset="assets/img/closing-640.avif 640w, assets/img/closing-960.avif 960w, assets/img/closing-1440.avif 1440w, assets/img/closing-1920.avif 1920w, assets/img/closing-2400.avif 2400w" sizes="max(100vw, 178vh)"><img src="assets/img/closing-1440.webp" srcset="assets/img/closing-640.webp 640w, assets/img/closing-960.webp 960w, assets/img/closing-1440.webp 1440w, assets/img/closing-1920.webp 1920w, assets/img/closing-2400.webp 2400w" sizes="max(100vw, 178vh)" width="2400" height="1347" alt="Upholstered dining chair beside a set round table in soft daylight" loading="lazy" decoding="async"></picture></div>
+  <div class="glass" data-r>
+    <h2 id="h-e">Let's build your next hospitality space.</h2>
+    <div class="row"><a class="btn btn-1" href="tel:+8615914404508">Call Us Now <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></a><a class="btn btn-2" href="https://wa.me/8615914404508">Whatsapp Us</a></div>
+    <p class="cap">Guangzhou, China · info@grouporise.com</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div><span class="logo"><img src="assets/img/logo.svg" width="110" height="72" alt="Group Orise" loading="lazy"></span><p>Hotel, banquet and OS&amp;E products, made and sourced for hospitality.</p>
+        <div class="soc"><a href="https://www.facebook.com/GroupOrise" aria-label="Group Orise on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.500 21v-7.500h2.600l.4-3h-3V8.600c0-.9.300-1.500 1.500-1.500h1.600V4.400c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H7.800v3h2.600V21z"/></svg></a><a href="https://www.instagram.com/group_orise" aria-label="Group Orise on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.700"/><path d="M16.800 7.200h.01"/></svg></a></div></div>
+      <nav id="links" aria-label="Footer"><h3>Quick links</h3><ul><li><a href="#top">Home</a></li><li><a href="https://grouporise.com/catalog/">Our Products</a></li><li><a href="https://grouporise.com/company/">Company</a></li><li><a href="https://grouporise.com/blog/">Blog</a></li><li><a href="https://grouporise.com/contact/">Contact</a></li></ul></nav>
+      <div><h3>Product categories</h3><ul><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/chairs/">Chairs</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/tables-and-trolleys/">Tables &amp; Trolleys</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/live-cooking-stations/">Live Cooking Stations</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/stage-and-dance-floor/">Stage and Dance Floor</a></li><li><a href="https://grouporise.com/catalog/banquet-buffet-furniture/cabinet-and-counters/">Cabinet and Counters</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/carts-and-trolleys/">Carts &amp; Trolleys</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/waste-management-dustbin/">Waste Management Bins</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/common-area-items/">Common Area Items</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/inroom-products/">In-Room Products</a></li><li><a href="https://grouporise.com/catalog/hkp-ose-products/other-products/">Others</a></li></ul></div>
+      <div><h3>Contact</h3><address><p>Room 801-16, Building 30, Tianan Headquarters Center, North Panyu Road, Panyu District, Guangzhou</p><a href="tel:+8615914404508">+86 15914404508</a><br><a href="mailto:info@grouporise.com">info@grouporise.com</a></address></div>
+    </div>
+    <div class="foot-b"><span>© Group Orise. All Rights Reserved.</span><a href="https://grouporise.com/privacy-policy/">Privacy Policy</a></div>
+  </div>
+</footer>
+
+<div class="floor"><ul id="spaces"><li><a href="#arrival" data-go="arrival">Arrival<small>01</small></a></li><li><a href="#banquet" data-go="banquet">Banquet floor<small>02</small></a></li><li><a href="#buffet" data-go="buffet">Buffet line<small>03</small></a></li><li><a href="#guest" data-go="guest">Guest floor<small>04</small></a></li><li><a href="#boh" data-go="boh">Back of house<small>05</small></a></li></ul>
+  <button class="glass" type="button" aria-expanded="false" aria-controls="spaces"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g transform="rotate(-90 14 14)"><circle cx="14" cy="14" r="11"/><circle class="arcp" cx="14" cy="14" r="11" pathLength="1"/></g></svg><span class="f-t">Arrival · 01 / 05</span></button></div>
+
+<aside class="talk" aria-label="Quick contact">
+  <a class="tk b" href="tel:+8615914404508" aria-label="Call Us Now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3.500l1.700 4.500L8 9.200a13 13 0 0 0 6.800 6.800l1.700-2.200L21 15.500V19a2 2 0 0 1-2.200 2A17 17 0 0 1 3 5.200 2 2 0 0 1 5 3z"/></svg><span>Call Us Now</span></a>
+  <a class="tk a" href="https://wa.me/8615914404508" aria-label="Whatsapp Us"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-2.9-.4-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.2-.1-1.500-.7-1.700-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-1.400-.7-2.400-1.300-3.300-2.900-.2-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3c-.2.3-.9.9-.9 2.200s1 2.500 1.100 2.700c.1.2 1.900 2.900 4.600 4 1.700.7 2.400.8 3.200.7.500-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3z"/></svg><span>Whatsapp Us</span></a>
+</aside>
+
+<div class="scr"></div>
+<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-t">
+  <button class="x" type="button" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <div class="shot"><img alt="" width="320" height="320"></div>
+  <p class="cap" style="margin:0 0 8px"></p><h2 id="dr-t">Category</h2><p class="line"></p>
+  <a class="link" href="https://grouporise.com/catalog/">View category →</a>
+</div>
+<div class="cur" aria-hidden="true"><i class="d"></i><i class="r"></i></div>
+
+<script src="assets/js/lenis.min.js"></script>
+<script>
+/* ==========================================================================
+   HOTSPOTS: the only place hotspot positions live.
+   x / y  = percent of the 16:9 room picture (0,0 = top left).
+   piece  = data-piece of the object that stays sharp during the focus pull.
+   cat    = data-cat of the matching link in the chip row, which supplies the
+            name, line, picture and URL shown in the drawer.
+   Keep x between 50 and 86: left of 50 the copy panel can cover the point.
+   ========================================================================== */
+const HOTSPOTS = {
+  arrival: [
+    { cat: 'chairs', piece: 'chair', x: 57, y: 72 },
+    { cat: 'carts', piece: 'luggage', x: 69.5, y: 64 },
+    { cat: 'cooking', piece: 'bbq', x: 85, y: 75 }
+  ],
+  banquet: [
+    { cat: 'chairs', piece: 'chiavari', x: 70.5, y: 80 },
+    { cat: 'tables', piece: 'wine', x: 57, y: 82 },
+    { cat: 'stage', piece: 'stage', x: 76, y: 60 }
+  ],
+  buffet: [
+    { cat: 'cooking', piece: 'beverage', x: 66, y: 72 },
+    { cat: 'cabinets', piece: 'bar', x: 85, y: 56 }
+  ],
+  guest: [
+    { cat: 'carts', piece: 'luggage', x: 55, y: 60 },
+    { cat: 'common', piece: 'sign', x: 87, y: 79 },
+    { cat: 'inroom', piece: 'rack', x: 70, y: 82 }
+  ],
+  boh: [
+    { cat: 'bins', piece: 'roundbin', x: 62, y: 72 },
+    { cat: 'others', piece: 'carrier', x: 83, y: 79 }
+  ]
+};
+const SPEED = { back: .88, mid: .96, front: 1.04 };   // layer scroll speeds
+const ROOM_FADE = { from: .72, to: 1.12 };            // cross-dissolve window, in viewport heights
+
+try {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const root = document.documentElement, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const walkMQ = matchMedia('(min-width:1024px) and (min-height:600px) and (min-aspect-ratio:6/5)');
+  const wideMQ = matchMedia('(min-width:1024px)');
+  if (!calm) root.classList.add('motion');
+
+  /* smooth scroll (optional: the page works without it) */
+  const lenis = !calm && window.Lenis ? new Lenis({ lerp: .07 }) : null;
+  const goTo = y => lenis ? lenis.scrollTo(y, { duration: 1.4 }) : scrollTo({ top: y, behavior: calm ? 'auto' : 'smooth' });
+  const lock = on => { if (lenis) on ? lenis.stop() : lenis.start(); root.style.overflow = on ? 'hidden' : ''; };
+
+  /* hotspots, generated from the config */
+  $$('.spots').forEach(box => {
+    for (const h of HOTSPOTS[box.dataset.room] || []) {
+      const link = $(`.chips [data-cat="${h.cat}"]`), name = $('b', link).textContent;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'hs'; b.style.cssText = `--x:${h.x};--y:${h.y}`;
+      b.setAttribute('aria-label', 'View ' + name); b.setAttribute('aria-haspopup', 'dialog');
+      b.innerHTML = '<span class="hs-m"><span class="hs-r"></span><span class="hs-d"></span><span class="hs-c"><b></b><small></small></span></span>';
+      $('b', b).textContent = name; $('small', b).textContent = link.dataset.group;
+      const room = box.closest('.view'), piece = $(`[data-piece="${h.piece}"]`, room);
+      const pull = on => { room.classList.toggle('pull', on); piece && piece.classList.toggle('hot', on); };
+      const fit = () => {                       // keep the open chip on screen
+        const chip = $('.hs-c', b), r = b.getBoundingClientRect(), half = chip.offsetWidth / 2, c = r.left + r.width / 2;
+        chip.style.setProperty('--sx', (Math.min(0, innerWidth - 20 - c - half) + Math.max(0, 20 - c + half)) + 'px');
+      };
+      b.addEventListener('pointerenter', () => { fit(); pull(true); });
+      b.addEventListener('pointerleave', () => pull(false));
+      b.addEventListener('focus', () => { fit(); if (b.matches(':focus-visible')) { pull(true); showRoom(box.closest('.room')); } });
+      b.addEventListener('blur', () => pull(false));
+      b.addEventListener('click', () => openDrawer(link, b));
+      box.append(b);
+    }
+  });
+
+  /* modal helper: focus trap, escape, focus return */
+  let modal = null;
+  function openModal(el, from, first, onClose) {
+    if (modal) closeModal();
+    modal = { el, from, onClose }; el.classList.add('open'); lock(true);
+    $$('body > *').forEach(n => { if (n !== el && !n.contains(el) && !n.matches('.cur,.scr,script')) n.inert = true; });
+    first.focus({ preventScroll: true });
+  }
+  function closeModal() {
+    if (!modal) return; const m = modal; modal = null;
+    m.el.classList.remove('open'); lock(false); $$('body > *').forEach(n => { n.inert = false; });
+    m.onClose && m.onClose(); m.from && m.from.focus({ preventScroll: true });
+  }
+  addEventListener('keydown', e => {
+    if (!modal) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    if (e.key === 'Tab') {
+      const f = $$('a[href],button', modal.el).filter(n => n.offsetParent !== null), a = document.activeElement;
+      if (e.shiftKey && (a === f[0] || !modal.el.contains(a))) { e.preventDefault(); f.at(-1).focus(); }
+      else if (!e.shiftKey && (a === f.at(-1) || !modal.el.contains(a))) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* drawer */
+  const drawer = $('.drawer'), scr = $('.scr');
+  function openDrawer(link, from) {
+    $('h2', drawer).textContent = $('b', link).textContent; $('.cap', drawer).textContent = link.dataset.group;
+    $('p.line', drawer).textContent = $('small', link).textContent;
+    const im = $('.shot img', drawer); im.src = link.dataset.img; im.alt = link.dataset.alt; $('.link', drawer).href = link.href;
+    scr.classList.add('open'); openModal(drawer, from, $('.x', drawer), () => scr.classList.remove('open'));
+  }
+  $('.x', drawer).onclick = scr.onclick = closeModal;
+
+  /* mobile sheet */
+  const sheet = $('.sheet'), burger = $('.burger');
+  burger.onclick = e => { e.preventDefault(); burger.setAttribute('aria-expanded', 'true'); openModal(sheet, burger, $('.x', sheet), () => burger.setAttribute('aria-expanded', 'false')); };
+  $('.x', sheet).onclick = closeModal;
+  $$('a[href^="#"]', sheet).forEach(a => a.addEventListener('click', closeModal));
+  wideMQ.addEventListener('change', () => { if (modal && modal.el === sheet) closeModal(); });
+
+  /* header: products panel and compact state */
+  const head = $('.head'), mega = $('.mega'), mt = $('.mega-t'), more = $('.more');
+  const setMega = on => { mega.classList.toggle('open', on); mt.setAttribute('aria-expanded', on); };
+  mt.setAttribute('role', 'button'); mt.setAttribute('aria-expanded', 'false'); mt.setAttribute('aria-controls', 'mega');
+  mt.addEventListener('click', e => { e.preventDefault(); setMega(!mega.classList.contains('open')); });
+  mt.addEventListener('keydown', e => { if (e.key === ' ') { e.preventDefault(); mt.click(); } });
+  let pinned = false;
+  const compact = on => { head.classList.toggle('compact', on); more.setAttribute('aria-expanded', !on); if (on) setMega(false); };
+  more.onclick = () => { pinned = true; compact(false); $('.nl').focus({ preventScroll: true }); };
+  if (fine) { $('.pill').addEventListener('pointerenter', () => { pinned = true; compact(false); });
+    head.addEventListener('pointerleave', () => { if (!mega.classList.contains('open')) pinned = false; }); }
+  document.addEventListener('click', e => { if (!head.contains(e.target)) { setMega(false); pinned = false; } if (!floor.contains(e.target)) setFloor(false); });
+  head.addEventListener('focusout', e => { if (e.relatedTarget && !head.contains(e.relatedTarget)) { setMega(false); pinned = false; } });
+  addEventListener('keydown', e => { if (e.key !== 'Escape' || modal) return;
+    if (mega.classList.contains('open')) { setMega(false); mt.focus(); } if (floor.classList.contains('open')) { setFloor(false); $('button', floor).focus(); } });
+
+  /* floor indicator */
+  const floor = $('.floor'), fText = $('.f-t', floor), fArc = $('.arcp', floor), fBtn = $('button', floor);
+  const setFloor = on => { floor.classList.toggle('open', on); fBtn.setAttribute('aria-expanded', on); };
+  fBtn.onclick = () => setFloor(!floor.classList.contains('open'));
+
+  /* scenes */
+  const tours = $$('.tour').map(el => ({ el, rooms: $$('.room', el), labels: $$('.labels span', el), panel: $('.panel', el) }));
+  const rooms = $$('[data-space]');                 // the five spaces, in order
+  const hero = $('.hero'), later = $$('[data-label]');
+  let vh = innerHeight, walk = false, geo = [], lastY = -1, dirty = true;
+  const topOf = el => el.getBoundingClientRect().top + scrollY;
+  function measure() {
+    vh = innerHeight; walk = walkMQ.matches && !calm; root.classList.toggle('walk', walk);
+    geo = tours.map(t => topOf(t.el)); dirty = true;
+    if (!walk) tours.forEach(t => t.rooms.forEach(r => { r.style.cssText = ''; r.classList.remove('off'); $$('.js-lay', r).forEach(l => l.style.transform = ''); }));
+  }
+  const roomY = r => {
+    const t = tours.findIndex(t => t.rooms.includes(r)); if (t < 0) return 0;
+    return walk ? geo[t] + (tours[t].rooms.indexOf(r) ? 1.45 : .28) * vh : topOf(r) - 110;
+  };
+  function showRoom(r) { if (walk && r && r.classList.contains('off')) goTo(roomY(r)); }
+  $$('a[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setFloor(false); goTo(roomY($('#' + a.dataset.go))); }));
+  $('.cue').addEventListener('click', e => { e.preventDefault(); goTo(roomY(tours[0].rooms[0])); });
+  if (lenis) $$('a[href="#top"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); goTo(0); }));
+
+  const shift = (layers, d) => layers.forEach(l => { const s = SPEED[l.dataset.layer]; l.style.transform = `translate3d(0,${(d * (1 - s)).toFixed(2)}px,0)`; });
+  const heroLays = $$('.js-lay', hero), qual = $('.qual'), qbg = $('.qual>.bg');
+  function render(y) {
+    if (!calm && wideMQ.matches && y < vh * 1.3) shift(heroLays, y);
+    if (!calm) { const r = qual.getBoundingClientRect(); if (r.top < vh && r.bottom > 0) qbg.style.transform = `translate3d(0,${((r.top + r.height / 2 - vh / 2) * -.06).toFixed(1)}px,0)`; }
+    let now = rooms[0], label = '';
+    tours.forEach((t, i) => {
+      if (walk) {
+        const p = (y - geo[i]) / vh; if (p < -1.1 || p > 3) return;
+        const k = smooth((p - ROOM_FADE.from) / (ROOM_FADE.to - ROOM_FADE.from)), second = p > (ROOM_FADE.from + ROOM_FADE.to) / 2;
+        t.rooms[0].style.opacity = 1 - smooth((k - .6) / .4); t.rooms[0].style.transform = `scale(${1 + .04 * k})`;
+        t.rooms[1].style.opacity = k;
+        t.rooms.forEach((r, j) => { r.classList.toggle('off', second !== !!j); shift(r.lays ||= $$('.js-lay', r), clamp(p - (j ? 1.45 : .28), -.8, .8) * vh * .5); });
+        t.labels.forEach((l, j) => l.classList.toggle('on', second === !!j));
+        t.panel.style.transform = `translate3d(0,${(clamp(p - .9, -1, 1) * vh * (1 - SPEED.front)).toFixed(1)}px,0)`;
+        if (p > -.5) { now = t.rooms[+second]; label = ''; }
+      } else { t.panel.style.transform = ''; t.rooms.forEach(r => { if (r.getBoundingClientRect().top < vh * .5) { now = r; label = ''; } }); }
+    });
+    later.forEach(s => { if (s.getBoundingClientRect().top < vh * .5) label = s.dataset.label; });
+    const n = rooms.indexOf(now), txt = label || `${now.dataset.space} · 0${n + 1} / 05`;
+    if (fText.textContent !== txt) { fText.textContent = txt; $$('a', floor).forEach((a, j) => !label && j === n ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }
+    const max = root.scrollHeight - vh; fArc.style.strokeDashoffset = 1 - clamp(y / max);
+    floor.classList.toggle('on', y > hero.offsetHeight * .8 && foot.getBoundingClientRect().top > vh);
+    if (!floor.classList.contains('on')) setFloor(false);
+    if (y < 120) compact(false); else if (Math.abs(y - lastY) > 1 && !pinned && !head.contains(document.activeElement)) compact(true);
+  }
+  const foot = $('.foot');
+
+  /* new arrivals: drag, momentum, depth of field */
+  const rail = $('.rail'), cards = $$('.ac', rail).map(el => ({ el, in: $('.ac-in', el), sharp: $('img:not(.soft)', el), soft: $('.soft', el) }));
+  let v = 0, held = false, px = 0, moved = 0, railOn = false, target = null;
+  const focusRail = () => {
+    const mid = innerWidth / 2;
+    cards.forEach(c => {
+      const r = c.el.getBoundingClientRect(), d = clamp(Math.abs(r.left + r.width / 2 - mid) / (innerWidth * .5)), k = smooth((d - .1) / .9);
+      if (!calm) c.in.style.transform = `scale(${(1.03 - .17 * k).toFixed(4)})`;
+      const s = calm ? 0 : clamp((k - .35) * 1.5); c.soft.style.opacity = s.toFixed(3); c.sharp.style.opacity = (1 - s).toFixed(3);
+    });
+  };
+  const step = d => { const w = cards[0].el.offsetWidth, i = clamp(Math.round(rail.scrollLeft / w) + d, 0, cards.length - 1); target = i * w; if (calm) { rail.scrollLeft = target; target = null; } };
+  $$('.rb').forEach(b => b.onclick = () => step(+b.dataset.d));
+  rail.addEventListener('keydown', e => { if (e.target === rail && /Arrow(Left|Right)/.test(e.key)) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
+  rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; held = true; px = e.clientX; moved = v = 0; target = null; });
+  addEventListener('pointermove', e => { if (!held) return; const d = e.clientX - px; px = e.clientX; moved += Math.abs(d); rail.scrollLeft -= d; v = v * .6 - d * .4; if (moved > 6) rail.classList.add('drag'); });
+  const drop = () => { held = false; if (calm) v = 0; setTimeout(() => rail.classList.remove('drag')); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  rail.addEventListener('dragstart', e => e.preventDefault());
+  rail.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } moved = 0; }, true);
+  rail.addEventListener('scroll', focusRail, { passive: true });
+  new IntersectionObserver(es => { railOn = es[0].isIntersecting; focusRail(); }).observe(rail);
+
+  /* entrances and counters */
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; seen.unobserve(e.target); e.target.classList.add('in');
+    $$('[data-n]', e.target).forEach(count);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+  function count(el) {
+    if (calm) return; const to = +el.dataset.n, t0 = performance.now();
+    const f = t => { const k = clamp((t - t0) / 1800); el.textContent = Math.round(to * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f);
+  }
+  $$('.say p').forEach(p => {                       // word by word
+    p.innerHTML = p.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" data-r style="--i:${i}">${w}</span>`).join(' ');
+  });
+  $$('[data-r],[data-z],.val,.end').forEach(el => seen.observe(el));
+
+  /* pointer: floating cards, magnetic hotspots, cursor */
+  if (fine) {
+    $$('.fl').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty('--cx', x * 100 + '%'); c.style.setProperty('--cy', y * 100 + '%'); c.style.setProperty('--px', (x - .5) * -4 + 'px'); c.style.setProperty('--py', (y - .5) * -4 + 'px');
+    }));
+    if (!calm) {
+      $$('.view').forEach(vw => vw.parentElement.closest('.hero,.stage')?.addEventListener('pointermove', e => $$('.hs', vw).forEach(h => {
+        const r = h.getBoundingClientRect(), dx = e.clientX - r.left - 24, dy = e.clientY - r.top - 24, d = Math.hypot(dx, dy) || 1, k = d < 150 ? 6 * Math.min(1, d / 24) / d : 0;
+        h.style.setProperty('--mx', dx * k + 'px'); h.style.setProperty('--my', dy * k + 'px');
+      })));
+      const cur = $('.cur'), dot = $('.d', cur), ring = $('.r', cur); let mx = 0, my = 0, rx = 0, ry = 0, live = false;
+      addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; if (!live) { live = true; rx = mx; ry = my; root.classList.add('cursor'); }
+        const t = e.target.closest ? e.target : root, act = t.closest('a,button,.rail');
+        cur.classList.toggle('hot', !!t.closest('.hs')); cur.classList.toggle('act', !!act); cur.classList.toggle('txt', !act && !!t.closest('p,h1,h2,h3,li,address,.glass')); cur.classList.remove('out');
+      }, { passive: true });
+      root.addEventListener('pointerleave', () => cur.classList.add('out'));
+      var cursorFrame = dt => { if (!live) return; const k = 1 - Math.exp(-dt / 60); rx += (mx - rx) * k; ry += (my - ry) * k;   // ring settles ~120ms behind
+        dot.style.transform = `translate3d(${mx}px,${my}px,0)`; ring.style.translate = `${rx}px ${ry}px`; };
+    }
+  }
+
+  let t0 = performance.now();
+  (function frame(t) {
+    const dt = Math.min(50, t - t0); t0 = t; lenis && lenis.raf(t);
+    const y = scrollY; if (y !== lastY || dirty) { render(y); lastY = y; dirty = false; }
+    if (railOn && !held) {
+      if (target !== null) { const d = target - rail.scrollLeft; if (Math.abs(d) < 1.5) target = null; else rail.scrollLeft += d > 0 ? Math.max(1, d * .09) : Math.min(-1, d * .09); }
+      else if (Math.abs(v) > .4) { rail.scrollLeft += v; v *= .955; }
+    }
+    typeof cursorFrame === "function" && cursorFrame(dt); requestAnimationFrame(frame);
+  })(t0);
+  const arc = $('.arc'), arcTab = () => { arc.tabIndex = wideMQ.matches ? -1 : 0; }; arcTab(); wideMQ.addEventListener('change', arcTab);
+  measure(); rail.scrollLeft = cards[0].el.offsetWidth * (wideMQ.matches ? 2 : 0); focusRail();
+  addEventListener('resize', measure); addEventListener('load', measure); document.fonts?.ready.then(measure);
+  new ResizeObserver(() => { geo = tours.map(t => topOf(t.el)); dirty = true; }).observe(document.body);
+} catch (err) {                                      // any failure: fall back to the plain page
+  document.documentElement.classList.remove('js', 'motion', 'walk'); console.error(err);
+}
+</script>
+</body>
+</html>
